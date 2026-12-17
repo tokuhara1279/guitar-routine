@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./index.css";
 
@@ -54,6 +53,9 @@ export default function App() {
   );
 
   const [backgroundMessage, setBackgroundMessage] = useState("");
+  const [backupMessage, setBackupMessage] = useState("");
+  const backupInputRef = useRef(null);
+
   const [cropSource, setCropSource] = useState("");
   const [cropZoom, setCropZoom] = useState(1);
   const [cropX, setCropX] = useState(0);
@@ -344,6 +346,144 @@ export default function App() {
   function removeBackgroundImage() {
     setBackgroundImage("");
     setBackgroundMessage("背景画像を解除しました。");
+  }
+
+  // アプリのデータをJSONファイルとしてバックアップ
+  function exportBackup() {
+    try {
+      const backupData = {
+        format: "guitar-routine-backup",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        data: {
+          routine,
+          dailyItems,
+          completed,
+          backgroundImage,
+          backgroundOpacity,
+        },
+      };
+
+      const blob = new Blob(
+        [JSON.stringify(backupData, null, 2)],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      const today = new Date();
+      const date = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0"),
+      ].join("-");
+
+      link.href = url;
+      link.download = `guitar-routine-backup-${date}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupMessage("バックアップを保存しました。");
+    } catch {
+      setBackupMessage("バックアップに失敗しました。");
+    }
+  }
+
+  // JSONファイルからアプリのデータを復元
+  async function importBackup(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const fileText = await file.text();
+      const backup = JSON.parse(fileText);
+      const data = backup?.data;
+
+      const isPlainObject = (value) =>
+        value !== null &&
+        typeof value === "object" &&
+        !Array.isArray(value);
+
+      const validRoutine =
+        Array.isArray(data?.routine) &&
+        data.routine.every(
+          (item) =>
+            isPlainObject(item) &&
+            typeof item.id === "string" &&
+            typeof item.title === "string" &&
+            typeof item.enabled === "boolean"
+        );
+
+      const validDailyItems =
+        isPlainObject(data?.dailyItems) &&
+        Object.values(data.dailyItems).every(
+          (items) =>
+            Array.isArray(items) &&
+            items.every(
+              (item) =>
+                isPlainObject(item) &&
+                typeof item.id === "string" &&
+                typeof item.title === "string"
+            )
+        );
+
+      const validCompleted =
+        isPlainObject(data?.completed) &&
+        Object.values(data.completed).every(
+          (value) => typeof value === "boolean"
+        );
+
+      const valid =
+        backup?.format === "guitar-routine-backup" &&
+        backup?.version === 1 &&
+        validRoutine &&
+        validDailyItems &&
+        validCompleted &&
+        typeof data.backgroundImage === "string" &&
+        Number.isFinite(data.backgroundOpacity) &&
+        data.backgroundOpacity >= 5 &&
+        data.backgroundOpacity <= 40;
+
+      if (!valid) {
+        setBackupMessage(
+          "バックアップファイルの形式が正しくありません。"
+        );
+        return;
+      }
+
+      const confirmed = window.confirm(
+        "現在のデータをバックアップの内容で置き換えます。\nよろしいですか？"
+      );
+
+      if (!confirmed) return;
+
+      // 保存できることを確認してから画面の状態を更新
+      const restoredData = {
+        routine: data.routine,
+        dailyItems: data.dailyItems,
+        completed: data.completed,
+        backgroundImage: data.backgroundImage,
+        backgroundOpacity: data.backgroundOpacity,
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(restoredData));
+
+      setRoutine(restoredData.routine);
+      setDailyItems(restoredData.dailyItems);
+      setCompleted(restoredData.completed);
+      setBackgroundImage(restoredData.backgroundImage);
+      setBackgroundOpacity(restoredData.backgroundOpacity);
+      setCropSource("");
+      setBackupMessage("データを復元しました。");
+    } catch {
+      setBackupMessage(
+        "ファイルを読み込めませんでした。保存容量が不足している可能性もあります。"
+      );
+    } finally {
+      event.target.value = "";
+    }
   }
 
   function changeMonth(offset) {
@@ -943,6 +1083,50 @@ export default function App() {
               {backgroundMessage && (
                 <p className="background-message" role="status">
                   {backgroundMessage}
+                </p>
+              )}
+            </div>
+
+            <div className="background-settings">
+              <div className="background-settings-heading">
+                <div>
+                  <p className="eyebrow">DATA MANAGEMENT</p>
+                  <h2>データの引き継ぎ</h2>
+                </div>
+              </div>
+
+              <p className="page-note">
+                練習メニューや達成状況、背景画像をファイルに保存できます。
+                別の端末に移すときにも使えます。
+              </p>
+
+              <button
+                className="primary-button"
+                type="button"
+                onClick={exportBackup}
+              >
+                バックアップを保存
+              </button>
+
+              <button
+                className="secondary-button"
+                type="button"
+                onClick={() => backupInputRef.current?.click()}
+              >
+                バックアップから復元
+              </button>
+
+              <input
+                ref={backupInputRef}
+                type="file"
+                accept=".json,application/json"
+                onChange={importBackup}
+                style={{ display: "none" }}
+              />
+
+              {backupMessage && (
+                <p className="background-message" role="status">
+                  {backupMessage}
                 </p>
               )}
             </div>
