@@ -1,0 +1,757 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Noto Sans JP', system-ui, sans-serif;
+  color: #e8edf7;
+  background: #080e19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% -20%,
+    #1a2942 0%,
+    #0b1322 45%,
+    #070c15 100%
+  );
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 18px 100px;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 2px 20px;
+  border-bottom: 1px solid #1b2638;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #385783;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #83b5f5;
+  font-size: 25px;
+  background: #101c2e;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: #8290a8;
+  margin-top: 3px;
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+.local-label {
+  font-size: 10px;
+  color: #8190a7;
+  border: 1px solid #28364b;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.page {
+  padding: 26px 0 20px;
+}
+
+.page-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  color: #6f91bd;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.page h1 {
+  font-size: 23px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.today-pill {
+  font-size: 11px;
+  color: #a9c9f4;
+  background: #142743;
+  border: 1px solid #29486f;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+.calendar-card,
+.task-card,
+.metro-card,
+.settings-card {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 31, 49, 0.96),
+    rgba(12, 21, 35, 0.98)
+  );
+  border: 1px solid #24334a;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px #02071155;
+}
+
+.calendar-card {
+  padding: 16px 13px 18px;
+}
+
+.month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.month-row h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: #9eb5d5;
+  font-size: 30px;
+  line-height: 1;
+  padding: 0 10px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.weekday-row {
+  margin-bottom: 7px;
+  color: #8092ae;
+  font-size: 11px;
+  text-align: center;
+}
+
+.weekday-row div {
+  padding: 7px 0;
+}
+
+.day-cell,
+.calendar-empty {
+  height: 49px;
+}
+
+.day-cell {
+  border: 0;
+  background: transparent;
+  color: #dce5f3;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.day-cell.today {
+  outline: 1px solid #44658d;
+}
+
+.day-cell.selected {
+  background: #244f83;
+  color: #fff;
+  box-shadow: 0 0 0 2px #477eb8 inset;
+}
+
+/* 固定練習メニューをすべて完了した日のマーク */
+.calendar-complete-mark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+  background: #46b99b;
+}
+
+.section-heading {
+  margin: 25px 2px 10px;
+}
+
+.section-heading h2 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #9db8d9;
+}
+
+.progress-track {
+  height: 4px;
+  border-radius: 8px;
+  background: #202d40;
+  margin: 0 2px 12px;
+  overflow: hidden;
+}
+
+.progress-track div {
+  height: 100%;
+  background: linear-gradient(90deg, #4c91d4, #6c83c9);
+  border-radius: 8px;
+  transition: width 0.2s;
+}
+
+.task-card {
+  padding: 5px 14px;
+}
+
+.task-row {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #202d40;
+  cursor: pointer;
+}
+
+.task-row:last-child {
+  border-bottom: 0;
+}
+
+.task-row input,
+.manage-label input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.custom-check {
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid #7187a7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #07151d;
+  font-size: 13px;
+  flex: none;
+}
+
+.task-row.is-done .custom-check {
+  background: #48b99b;
+  border-color: #48b99b;
+}
+
+.task-title {
+  font-size: 13px;
+  flex: 1;
+}
+
+.is-done .task-title {
+  color: #77869d;
+  text-decoration: line-through;
+}
+
+.task-kind {
+  font-size: 10px;
+  color: #7187a7;
+}
+
+.empty-state,
+.page-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8797ae;
+}
+
+.add-task-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.add-task-form input {
+  min-width: 0;
+  flex: 1;
+  background: #0c1626;
+  border: 1px solid #293b55;
+  border-radius: 12px;
+  padding: 12px;
+  color: #e8edf7;
+  outline: none;
+}
+
+.add-task-form input:focus {
+  border-color: #638fbe;
+}
+
+.secondary-button {
+  background: #172943;
+  color: #bcd2ee;
+  border: 1px solid #365477;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.text-button {
+  display: block;
+  margin: 16px auto 0;
+  background: none;
+  border: 0;
+  color: #8eacd0;
+  font-size: 12px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #09111fee;
+  backdrop-filter: blur(16px);
+  border-top: 1px solid #24334a;
+  z-index: 5;
+}
+
+.bottom-nav button {
+  border: 0;
+  background: none;
+  color: #75859d;
+  font-size: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.bottom-nav button span {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.bottom-nav button.active {
+  color: #8bb9ee;
+}
+
+.page-note {
+  margin: 12px 3px;
+}
+
+.manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-bottom: 1px solid #202d40;
+}
+
+.manage-row:last-child {
+  border-bottom: 0;
+}
+
+.manage-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.manage-label input {
+  position: static;
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+  accent-color: #6d9ed5;
+}
+
+.delete-button {
+  border: 0;
+  background: none;
+  color: #b17d85;
+  font-size: 11px;
+}
+
+.metronome-page {
+  padding-bottom: 24px;
+}
+
+.metro-card {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.beat-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.beat-indicators span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #33445c;
+}
+
+.beat-indicators span.active {
+  background: #6da7e8;
+  box-shadow: 0 0 12px #6da7e8;
+}
+
+.bpm-display {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bpm-display strong {
+  font-size: 62px;
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+.bpm-display span {
+  font-size: 13px;
+  color: #8da2bd;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: #6c9ed7;
+  margin: 20px 0 8px;
+}
+
+.bpm-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.bpm-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #344b68;
+  border-radius: 50%;
+  background: #15243a;
+  color: #c9d9ed;
+  font-size: 20px;
+}
+
+.bpm-controls input {
+  width: 54px;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  color: #dce8f8;
+  font-size: 16px;
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(100deg, #397cb7, #536fae);
+  color: white;
+  padding: 14px 20px;
+  font-weight: 600;
+}
+
+.play-button {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.settings-card {
+  padding: 18px;
+  margin-top: 14px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.setting-row strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.setting-row small {
+  display: block;
+  color: #7f91aa;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.setting-row > span {
+  font-size: 12px;
+  color: #a8c6e9;
+}
+
+.setting-row select {
+  background: #14243a;
+  color: #dce8f8;
+  border: 1px solid #344b68;
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+
+.tap-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.hint-text {
+  display: block;
+  text-align: center;
+  color: #7f91aa;
+  margin-top: 8px;
+  font-size: 10px;
+}
+
+@media (min-width: 700px) {
+  .app-shell {
+    margin-top: 22px;
+    margin-bottom: 22px;
+    min-height: calc(100vh - 44px);
+    border: 1px solid #25354d;
+    border-radius: 28px;
+    background-color: transparent;
+    box-shadow: 0 25px 80px #0008;
+  }
+
+  .bottom-nav {
+    bottom: 22px;
+    border-radius: 0 0 28px 28px;
+  }
+
+  .app-shell {
+    padding-bottom: 110px;
+  }
+}
+
+/* 背景画像の設定 */
+.background-settings {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #24334a;
+  border-radius: 18px;
+  background: rgba(12, 21, 35, 0.92);
+}
+
+.background-settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.background-settings-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.background-status {
+  color: #9db8d9;
+  font-size: 11px;
+}
+
+.upload-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #365477;
+  border-radius: 12px;
+  background: #172943;
+  color: #c6d9f0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.upload-button input {
+  display: none;
+}
+
+.background-opacity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  color: #dce8f8;
+  font-size: 12px;
+}
+
+.background-opacity-row span {
+  color: #a8c6e9;
+}
+
+.background-help,
+.background-message {
+  color: #8797ae;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.remove-background-button {
+  margin-top: 8px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: #c18b94;
+  font-size: 11px;
+}
+
+.background-message {
+  margin-bottom: 0;
+}
+
+/* 背景画像の切り抜き編集 */
+.crop-editor {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #365477;
+  border-radius: 14px;
+  background: rgba(7, 14, 25, 0.72);
+}
+
+.crop-editor-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.crop-editor-heading strong {
+  color: #e4edf9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.crop-editor-heading span {
+  color: #8797ae;
+  font-size: 10px;
+}
+
+.crop-preview-frame {
+  width: min(100%, 240px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  border: 2px solid #79a9df;
+  border-radius: 10px;
+  background: #080e19;
+  box-shadow: 0 0 0 4px rgba(87, 139, 198, 0.12);
+}
+
+.crop-preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.crop-control {
+  margin-top: 12px;
+}
+
+.crop-control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #cbd9eb;
+  font-size: 11px;
+}
+
+.crop-control-label span {
+  color: #9db8d9;
+}
+
+.crop-control .range-input {
+  margin: 8px 0 0;
+}
+
+.crop-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.crop-actions button {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  padding: 11px 8px;
+}
+
+.crop-actions .primary-button {
+  background: linear-gradient(100deg, #397cb7, #536fae);
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+}
